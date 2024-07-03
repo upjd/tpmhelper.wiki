@@ -2,8 +2,9 @@
 
 ---
 —————————————————————————————————————————
-![[Infrastructure for EMM 1.png]]
-  The accompanying software architecture diagram provides a overview of the system's foundational components. Based on the diagram, this document outlines steps and considerations for deploying the infrastructure. The following tasks are addressed in the subsequent sections:
+![Infrastructure for EMM 1](https://github.com/upjd/tpmhelper/assets/16164243/a1d6ff59-c2f9-4648-adf5-12205b320284)
+
+The accompanying software architecture diagram provides a overview of the system's foundational components. Based on the diagram, this document outlines steps and considerations for deploying the infrastructure. The following tasks are addressed in the subsequent sections:
 
 ✅  All installation files based on Docker
 		all necessary environment files such as Docker Compose file, etc. for installation
@@ -105,7 +106,7 @@ services:
 /mnt/docker/instance/portainer# docker-compose up -d
 ~~~
 + **step 3 : initial password**                                                                                                                      Open your web browser and navigate to the Portainer URL, typically `http://<ServerIp>:9000`             Set an initial password
-![[1719905695081.png]]
+![1719905695081](https://github.com/upjd/tpmhelper/assets/16164243/c8fe373b-df41-4ad5-ac44-79c244dd3d26)
 
 
 # 2.Database Installation and Configuration
@@ -132,9 +133,9 @@ sudo mkdir -p /mnt/docker/instance/influxdb
 ~~~ plaintext
 INFLUXDB_USERNAME=iad
 INFLUXDB_PASSWORD=<PASSWORD>
-INFLUXDB_ORG=raiad
-INFLUXDB_BUCKET=iadpoc
-INFLUXDB_ADMIN_TOKEN=Rockwell123@RA
+INFLUXDB_ORG=xxxORG
+INFLUXDB_BUCKET=xxxbucket
+INFLUXDB_ADMIN_TOKEN=xxxxx
 
 GRAFANA_USERNAME=iad
 GRAFANA_PASSWORD=<PASSWORD>
@@ -262,23 +263,31 @@ docker logs <CONTAINER ID> # show logs
 ~~~
 + **step 3 : Connect to PostgreSQL**
 	Open your web browser and navigate to the pgAdmin URL, typically `http://<ServerIp>:5050`           At the login screen, enter the username and password that are specified in the `docker-compose.yml` file for the PostgreSQL service. 
-![[1719907397617.png]]
+
+![1719907397617](https://github.com/upjd/tpmhelper/assets/16164243/88645751-6e18-4ae9-a897-6a03846cde67)
 
 Click "Add New Server" , Fill in the 'Connection' tab with the details in <mark style="background: #FFB86CA6;">docker-compose.yml</mark> file.
-![[1719908363388.png]]
-			  ![[1719908529115.png]]
+![1719908363388](https://github.com/upjd/tpmhelper/assets/16164243/aab6ca94-8b69-474b-81a1-65e2e2d468e6)
+
+![1719908529115](https://github.com/upjd/tpmhelper/assets/16164243/9dfd925a-4887-409d-a5e1-f9a82ec623f9)
+
 ## 3.2 Backup Using PGAdmin
    Create a new database named <mark style="background: #FFB86CA6;">”rak_emmdb_2024“</mark>.
-![[1719910640659.png]]
+![1719910640659](https://github.com/upjd/tpmhelper/assets/16164243/d71a1ca5-2450-4e47-a88d-8edb276e24f3)
+
 	Once the database is created, right-click on the <mark style="background: #FFB86CA6;">newly created database </mark>and select 'Restore...'.
 	In the "Restore" dialog, select Click on the 'Filename' field to open the file selection dialog.
 	Browse to the location where your backup file '<mark style="background: #FFB86CA6;">rak_emmdb_20240702.backup' was sent as an email attachment</mark>, you will need to first save it to a location on your computer.
 	Review the restore options, ensuring that the 'Clean before restore' checkbox is selected. 
-    Finally, Click 'Restore' to begin the process of importing the backup file into the selected database.![[1719910991060.png]]
+    Finally, Click 'Restore' to begin the process of importing the backup file into the selected database.!
+![1719910991060](https://github.com/upjd/tpmhelper/assets/16164243/75e82923-be2e-462c-8476-53a0c19dbc69)
+
 # 4. Application Installation and Configuration
-			![[1719915725956.png]]
+	![1719915725956](https://github.com/upjd/tpmhelper/assets/16164243/32abf432-a3cb-4263-a9dc-c895dc656def)		
 	After extracting <mark style="background: #FFB86CA6;">the zip file was sent as an email attachment</mark>, The `builder` section contains the Dockerfiles that define the configuration and dependencies for each image。
 	
+
+
 The Dockerfiles for the three services in this path are all standalone. To build each one, navigate to the respective 'builder' directory and execute the following command:
 ~~~bash
 docker build -t <myimages>:v1 .
